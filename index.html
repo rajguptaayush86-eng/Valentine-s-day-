@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff9a9e);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.start-screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,#ff5f6d,#ffc371);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    cursor:pointer;
+    z-index:10;
+    transition:1s ease;
+}
+
+.start-screen h1{
+    font-size:2.5rem;
+    animation:fadeIn 2s ease infinite alternate;
+}
+
+@keyframes fadeIn{
+    from{opacity:0.6}
+    to{opacity:1}
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    text-align:center;
+    position:relative;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    opacity:0;
+    transform:translateX(100%);
+    transition:0.8s ease;
+}
+
+.slide.active{
+    opacity:1;
+    transform:translateX(0);
+}
+
+h2{
+    margin-bottom:20px;
+    font-size:1.4rem;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4e88;
+    font-weight:600;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ffe3ec;
+    transform:scale(1.05);
+}
+
+.ending{
+    font-size:1.1rem;
+    line-height:1.6;
+    animation:pop 1s ease forwards;
+}
+
+@keyframes pop{
+    from{transform:scale(0.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+iframe{
+    position:fixed;
+    bottom:0;
+    right:0;
+    width:0;
+    height:0;
+    border:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="start-screen" onclick="startExperience()">
+    <h1>Tap to Begin 💘</h1>
+</div>
+
+<div class="container">
+
+    <div class="slide active">
+        <h2>1. P</h2>
+        <button onclick="nextSlide()">1</button>
+        <button onclick="nextSlide()">4</button>
+    </div>
+
+    <div class="slide">
+        <h2>2. Who's my darling</h2>
+        <button onclick="nextSlide()">Me</button>
+        <button onclick="nextSlide()">Vaisu</button>
+    </div>
+
+    <div class="slide">
+        <h2>3. Who's my babygirl</h2>
+        <button onclick="nextSlide()">Me</button>
+        <button onclick="nextSlide()">Nick's honey</button>
+    </div>
+
+    <div class="slide">
+        <h2>4. Who stole my heart</h2>
+        <button onclick="nextSlide()">Me</button>
+        <button onclick="nextSlide()">Other girl</button>
+    </div>
+
+    <div class="slide">
+        <h2>5. Who's my dharm patni jiiiiii 🌚☠️</h2>
+        <button onclick="nextSlide()">Me</button>
+        <button onclick="nextSlide()">Other girl</button>
+    </div>
+
+    <div class="slide">
+        <h2>6. Who's my mommy 🌚☠️</h2>
+        <button onclick="nextSlide()">Me</button>
+        <button onclick="nextSlide()">No one</button>
+    </div>
+
+    <div class="slide">
+        <h2>7. Who's my princess 👑</h2>
+        <button onclick="showEnding()">Me</button>
+        <button onclick="showEnding()">Teri padhosan 🤪</button>
+    </div>
+
+    <div class="slide" id="endingSlide">
+        <div class="ending">
+            <h2>Happy Valentine's Day My Princess 🎀👑</h2>
+            <br>
+            <p>
+            When I open my eyes I see you<br>
+            When I close my eyes I see you<br>
+            Even if I'm dreaming still I see you<br><br>
+
+            Hey baby my darling my honey my sweetheart my mommy my dharm patni mere baccho ki ma meri rasmalai mai tumse bahot zyada pyaar karta bilkul pagalo wala I love you so muchhhhhh baby mwahh mwahh Happy valentine's day meriiiii jannnnnnnnnnnnnnn 🌚☠️😚🤗
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<iframe id="music" 
+src="https://www.youtube.com/embed/nyuo9-OjNNg?autoplay=1&loop=1&playlist=nyuo9-OjNNg">
+</iframe>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+
+function startExperience(){
+    document.querySelector('.start-screen').style.opacity = 0;
+    setTimeout(()=>{
+        document.querySelector('.start-screen').style.display='none';
+        document.getElementById('music').style.width="1px";
+        document.getElementById('music').style.height="1px";
+    },800);
+}
+
+function nextSlide(){
+    slides[currentSlide].classList.remove('active');
+    currentSlide++;
+    slides[currentSlide].classList.add('active');
+}
+
+function showEnding(){
+    slides[currentSlide].classList.remove('active');
+    document.getElementById('endingSlide').classList.add('active');
+}
+</script>
+
+</body>
+  </html>
